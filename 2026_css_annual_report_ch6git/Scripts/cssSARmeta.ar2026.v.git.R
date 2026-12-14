@@ -557,6 +557,60 @@ table.6.3 <- bsFitStats %>%
     no.param = 'No. params.',
     log.likliehood = 'log-liklihood'
   ) %>% 
+  mk_par(
+    j = "Random.Effects",
+    i = 5,
+    value = as_paragraph("-"),
+    part = "body"
+  ) %>%
+  mk_par(
+    j = "Random.Effects",
+    i = 4,
+    value = as_paragraph(
+      as_i("u"),
+      as_sub(as_i("g"))
+    ),
+    part = "body"
+  ) %>%
+  mk_par(
+    j = "Random.Effects",
+    i = 3,
+    value = as_paragraph(
+      as_i("u"),
+      as_sub(as_i("g")),
+      "; ",
+      as_i("r"),
+      as_sub(as_i("ygs(g)"))
+    ),
+    part = "body"
+  ) %>%
+  mk_par(
+    j = "Random.Effects",
+    i = 2,
+    value = as_paragraph(
+      as_i("u"), as_sub(as_i("g")),
+      "; ",
+      as_i("r"), as_sub(as_i("ygs(g)")),
+      "; ",
+      as_i("w"), as_sub(as_i("y"))
+    ),
+    part = "body"
+  )%>%
+  
+  mk_par(
+    j = "Random.Effects",
+    i = 1,
+    value = as_paragraph(
+      as_i("u"), as_sub(as_i("g")),
+      "; ",
+      as_i("r"), as_sub(as_i("ygs(g)")),
+      "; ",
+      as_i("a"), as_sub(as_i("s")),
+      "; ",
+      as_i("b"), as_sub(as_i("y(s)"))
+    ),
+    part = "body"
+  ) %>% 
   mk_par( 
     j = 6,
     i = 1,
@@ -628,13 +682,28 @@ table.6.3 <- bsFitStats %>%
   ) |> 
   width(
     j = 3, 
-    2.4
+    1.5
   ) |> 
   width(
     j = 4, 
     1.0
   ) %>% 
-  print()
+  
+  footnote(
+    i = 1,
+    j = "Random.Effects",
+    part = "header",
+    value = as_paragraph(
+      "Terms are defined in Methods: Basic model structure."
+    ),
+    ref_symbols = "1"
+  ) %>%
+  
+  flextable::font(
+    fontname = "Times New Roman",
+    part = "footer"
+  )%>% 
+print()
 
 # hypothesis testing ------------------------------------------------------
 ## multi-model inference
@@ -970,10 +1039,10 @@ redVC_nm.mod2 <- update(
 
 table.6.5_a <- data.frame(
   sigNm = c(
-    '\\sigma^2_1',
-    '\\sigma^2_2',
-    '\\sigma^2_3',
-    '\\sigma^2_4'
+    '\\sigma^2_g',
+    '\\sigma^2_r',
+    '\\sigma^2_s',
+    '\\sigma^2_{y(s)}'
   ),
   sigEst = c(paste0(round(redVC_nm.mod$sigma2,4),'/',round(redVC_nm.mod2$sigma2,4))),
   sQRtsigEst = c(paste0(round(sqrt(redVC_nm.mod$sigma2),4),'/',round(sqrt(redVC_nm.mod2$sigma2),4))),
@@ -982,9 +1051,9 @@ table.6.5_a <- data.frame(
   mutate(
     fac = c(
       'Origin grp.',
-      'Origin grp./obs.',
-      'spp.code',
-      'spp. code/mig. yr.'
+      'Origin grp./Obs.',
+      'Spp.',
+      'Spp./mig. yr.'
     )
   ) %>% 
   flextable() %>%  
@@ -1076,10 +1145,10 @@ redVC_pitph.mod2 <- update(
 
 table.6.5_b <- data.frame(
   sigNm = c(
-    '\\sigma^2_1',
-    '\\sigma^2_2',
-    '\\sigma^2_3',
-    '\\sigma^2_4'
+    '\\sigma^2_g',
+    '\\sigma^2_r',
+    '\\sigma^2_s',
+    '\\sigma^2_{y(s)}'
   ),
   sigEst = c(paste0(round(redVC_pitph.mod$sigma2,4),'/',round(redVC_pitph.mod2$sigma2,4))),
   sQRtsigEst = c(paste0(round(sqrt(redVC_pitph.mod$sigma2),4),'/',round(sqrt(redVC_pitph.mod2$sigma2),4))),
@@ -1088,9 +1157,9 @@ table.6.5_b <- data.frame(
   mutate(
     fac = c(
       'Origin grp.',
-      'Origin grp./obs.',
-      'spp.code',
-      'spp. code/mig. yr.'
+      'Origin grp./Obs.',
+      'Spp.',
+      'Spp./mig. yr.'
     )
   ) %>% 
   flextable() %>%  
@@ -1182,10 +1251,10 @@ redVC_wtt.mod2 <- update(
 
 table.6.5_c <- data.frame(
   sigNm = c(
-    '\\sigma^2_1',
-    '\\sigma^2_2',
-    '\\sigma^2_3',
-    '\\sigma^2_4'
+    '\\sigma^2_g',
+    '\\sigma^2_r',
+    '\\sigma^2_s',
+    '\\sigma^2_{y(s)}'
   ),
   sigEst = c(paste0(round(redVC_wtt.mod$sigma2,4),'/',round(redVC_wtt.mod2$sigma2,4))),
   sQRtsigEst = c(paste0(round(sqrt(redVC_wtt.mod$sigma2),4),'/',round(sqrt(redVC_wtt.mod2$sigma2),4))),
@@ -1194,9 +1263,9 @@ table.6.5_c <- data.frame(
   mutate(
     fac = c(
       'Origin grp.',
-      'Origin grp./obs.',
-      'spp.code',
-      'spp. code/mig. yr.'
+      'Origin grp./Obs.',
+      'Spp.',
+      'Spp./mig. yr.'
     )
   ) %>% 
   flextable() %>%  
@@ -1288,10 +1357,10 @@ fullVC.mod2 <- update(
 
 table.6.5_d <- data.frame(
   sigNm = c(
-    '\\sigma^2_1',
-    '\\sigma^2_2',
-    '\\sigma^2_3',
-    '\\sigma^2_4'
+    '\\sigma^2_g',
+    '\\sigma^2_r',
+    '\\sigma^2_s',
+    '\\sigma^2_{y(s)}'
   ),
   sigEst = c(paste0(round(fullVC.mod$sigma2,4),'/',round(fullVC.mod2$sigma2,4))),
   sQRtsigEst = c(paste0(round(sqrt(fullVC.mod$sigma2),4),'/',round(sqrt(fullVC.mod2$sigma2),4))),
@@ -1300,11 +1369,11 @@ table.6.5_d <- data.frame(
   mutate(
     fac = c(
       'Origin grp.',
-      'Origin grp./obs.',
-      'spp.code',
-      'spp. code/mig. yr.'
+      'Origin grp./Obs.',
+      'Spp.',
+      'Spp./mig. yr.'
     )
-  ) %>% 
+  ) %>%
   flextable() %>%  
   align(
     i = 1,
@@ -1320,8 +1389,8 @@ table.6.5_d <- data.frame(
     sigNm = 'Parameter',
     sigEst = 'Estimate',
     sQRtsigEst = 'Sqr. Rt. Estimate',
-    nLvls = 'No. Levels',
-    fac = 'Factor'
+    nLvls = 'No. Levels'
+    # fac = 'Factor'
   ) %>% 
   set_formatter(
     # sigEst = function(x) ifelse(is.na(x),'', formatC(x,digits = 4, format = 'f')),
@@ -1445,14 +1514,14 @@ redREmodAR <- rma.mv(
 ## generate table exlcuding outcomes (for methods)
 table.6.2 <- data.frame(
   mod = c(
-    'logit(SAR) ~ Spp. + WTT + PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + WTT:Origin grp.',
-    'logit(SAR) ~ Spp. + WTT + PITPH + PITPH:Origin grp.',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Spp.:WTT',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Spp.:PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + WTT:PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Distance',
-    'logit(SAR) ~ Spp. + WTT + PITPH (AR-1 on nested mig. yr. RE)' 
+    'Spp.;  WTT;  PITPH',
+    'Spp.; WTT; PITPH; WTT:Origin grp.',
+    'Spp.; WTT; PITPH; PITPH:Origin grp.',
+    'Spp.; WTT; PITPH; Spp.:WTT',
+    'Spp.; WTT; PITPH; Spp.:PITPH',
+    'Spp.; WTT; PITPH; WTT:PITPH',
+    'Spp.; WTT; PITPH; Distance',
+    'Spp.; WTT; PITPH; AR-1 on nested mig. yr. RE' 
   ),
   assump = c(
     'base model',
@@ -1477,7 +1546,7 @@ table.6.2 <- data.frame(
   #   part = 'body'
   # ) %>% 
   set_header_labels(
-    mod = 'Model Form',
+    mod = 'Fixed effects/interactions/added terms',
     assump = 'Assumption'
   ) %>% 
   # set_formatter(
@@ -1532,14 +1601,14 @@ table.6.2 <- data.frame(
 ## generate table including outcomes (for results)
 Table.6.6 <- data.frame(
   mod = c(
-    'logit(SAR) ~ Spp. + WTT + PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + WTT:Origin grp.',
-    'logit(SAR) ~ Spp. + WTT + PITPH + PITPH:Origin grp.',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Spp.:WTT',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Spp.:PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + WTT:PITPH',
-    'logit(SAR) ~ Spp. + WTT + PITPH + Distance',
-    'logit(SAR) ~ Spp. + WTT + PITPH (AR-1 on  nested mig. yr. RE)'
+    'Spp.;  WTT;  PITPH',
+    'Spp.; WTT; PITPH; WTT:Origin grp.',
+    'Spp.; WTT; PITPH; PITPH:Origin grp.',
+    'Spp.; WTT; PITPH; Spp.:WTT',
+    'Spp.; WTT; PITPH; Spp.:PITPH',
+    'Spp.; WTT; PITPH; WTT:PITPH',
+    'Spp.; WTT; PITPH; Distance',
+    'Spp.; WTT; PITPH; AR-1 on nested mig. yr. RE' 
   ),
   assump = c(
     'base model',
@@ -1577,7 +1646,7 @@ Table.6.6 <- data.frame(
     part = 'body'
   ) %>% 
   set_header_labels(
-    mod = 'Model Form',
+    mod = 'Fixed effects/interactions/added terms',
     assump = 'Assumption',
     bic = 'BIC'
   ) %>% 
@@ -1736,6 +1805,28 @@ table.6.7 <- bsFitStats %>%
     log.likliehood = 'log-liklihood',
     bic = 'BIC'
   ) %>% 
+  mk_par(
+    j = "Random.Effects",
+    i = 1,
+    value = as_paragraph(
+      as_i("r"), as_sub(as_i("i")),
+      "; ",
+      as_i("b"), as_sub(as_i("y(s)"))
+    ),
+    part = "body"
+  ) %>% 
+  mk_par(
+    j = "Random.Effects",
+    i = 2,
+    value = as_paragraph(
+      as_i("u"), as_sub(as_i("g")),
+      "; ",
+      as_i("r"), as_sub(as_i("i")),
+      "; ",
+      as_i("b"), as_sub(as_i("y(s)"))
+    ),
+    part = "body"
+  ) %>%
   mk_par( 
     j = 7,
     i = 1,
@@ -1808,7 +1899,7 @@ table.6.7 <- bsFitStats %>%
   ) |> 
   width(
     j = 3, 
-    2.6
+    1.5
   ) |> 
   width(
     j = 4, 
